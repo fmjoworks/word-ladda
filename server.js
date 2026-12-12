@@ -13,7 +13,7 @@ const PAIRS = { 4: DATA.pairs['4'], 5: DATA.pairs['5'] };
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 // ---------- static files ----------
-const PUB = path.join(__dirname, 'public');
+const PUB = fs.existsSync(path.join(__dirname, 'public')) ? path.join(__dirname, 'public') : __dirname;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent((req.url || '/').split('?')[0]);
